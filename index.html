@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCAMPER — مولّد أفكار للمنتجات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SCAMPER">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b23; --panel2:#1d232d; --line:#2a323f;
+    --txt:#e8edf5; --muted:#93a1b5; --accent:#4f8cff; --accent2:#22c55e;
+    --warn:#f59e0b; --bad:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+    line-height:1.6;
+  }
+  header{padding:22px 20px 6px;max-width:900px;margin:0 auto}
+  h1{margin:0;font-size:22px;letter-spacing:-.2px}
+  .sub{color:var(--muted);font-size:13px;margin-top:6px}
+  main{max-width:900px;margin:0 auto;padding:16px 20px 80px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+  textarea{
+    width:100%;min-height:110px;resize:vertical;background:var(--panel2);
+    color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;
+    font:inherit;font-size:15px;outline:none;
+  }
+  textarea:focus{border-color:var(--accent)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button{
+    font:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--txt);padding:10px 16px;cursor:pointer;
+    transition:.15s;
+  }
+  button:hover{border-color:#3a4557;transform:translateY(-1px)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  button.ghost{background:transparent}
+  .status{margin-top:12px;font-size:13px;color:var(--muted);min-height:20px}
+  .status.err{color:#ffb4b4}
+  .cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+  @media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .card h3{margin:0 0 10px;font-size:15px;display:flex;gap:8px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:8px;background:#233047;color:var(--accent);
+    font-weight:700;font-size:13px;flex:0 0 auto;
+  }
+  .idea{border-top:1px solid var(--line);padding:10px 0 4px}
+  .idea:first-of-type{border-top:none}
+  .idea b{display:block;font-size:14px;margin-bottom:4px}
+  .meta{font-size:12.5px;color:var(--muted)}
+  .meta span{white-space:pre-wrap}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;margin-inline-end:6px}
+  .t-small{background:#123a24;color:#7ee2a8}
+  .t-mid{background:#3a2f12;color:#f3c56b}
+  .t-big{background:#3a1616;color:#ff9b9b}
+  .q{background:#1b2a44;border:1px solid #2b4066;border-radius:10px;padding:12px;margin-top:14px;font-size:14px}
+  .hist{margin-top:26px}
+  .hist h2{font-size:15px;color:var(--muted);margin:0 0 10px}
+  .histItem{
+    display:flex;justify-content:space-between;gap:10px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px;cursor:pointer;font-size:13.5px;
+  }
+  .histItem:hover{border-color:#3a4557}
+  .histItem small{color:var(--muted);white-space:nowrap}
+  dialog{
+    background:var(--panel);color:var(--txt);border:1px solid var(--line);
+    border-radius:14px;padding:18px;max-width:520px;width:92%;
+  }
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  dialog h2{margin:0 0 6px;font-size:17px}
+  dialog p{color:var(--muted);font-size:13px;margin:0 0 14px}
+  input,select{
+    width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+    border-radius:9px;padding:10px;font:inherit;font-size:14px;margin-bottom:12px;outline:none;
+  }
+  input:focus,select:focus{border-color:var(--accent)}
+  a{color:var(--accent)}
+  .foot{margin-top:30px;font-size:12px;color:#6c7a8d;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>SCAMPER — مولّد أفكار</h1>
+  <div class="sub">اكتب فكرتك أو منتجك، وهيطلعلك اقتراحات محددة على كل حرف من SCAMPER.</div>
+</header>
+
+<main>
+  <div class="panel">
+    <label for="idea">فكرتك أو منتجك</label>
+    <textarea id="idea" placeholder="مثال: تطبيق يوصّل بقالة من المحلات الصغيرة في نفس الحي خلال ساعة."></textarea>
+    <div class="row">
+      <button class="primary" id="go">اقترح حلول SCAMPER</button>
+      <button class="ghost" id="settingsBtn">الإعدادات</button>
+      <button class="ghost" id="exportBtn" hidden>انسخ النتيجة</button>
+      <button class="ghost" id="installBtn" hidden>ثبّت التطبيق</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div id="clarify"></div>
+  <div class="cards" id="results"></div>
+
+  <div class="hist" id="histWrap" hidden>
+    <h2>أفكارك السابقة</h2>
+    <div id="hist"></div>
+  </div>
+
+  <div class="foot">البيانات بتتخزن على جهازك بس. مفتاح الـ API بيتبعت لـ Google مباشرة.</div>
+</main>
+
+<dialog id="settings">
+  <h2>الإعدادات</h2>
+  <p>محتاج مفتاح API من Google AI Studio. سجّل دخول واعمل مفتاح، والصقه هنا مرة واحدة.</p>
+  <label for="key">Gemini API key</label>
+  <input id="key" type="password" placeholder="AIza..." autocomplete="off">
+  <label for="model">الموديل</label>
+  <input id="model" list="models" placeholder="gemini-3.8-flash" autocomplete="off">
+  <datalist id="models">
+    <option value="gemini-3.8-flash"></option>
+    <option value="gemini-2.5-flash"></option>
+    <option value="gemini-3-flash-preview"></option>
+  </datalist>
+  <div class="row">
+    <button class="primary" id="saveSettings">حفظ</button>
+    <button class="ghost" id="closeSettings">إغلاق</button>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+const K_KEY='scamper_api_key', K_MODEL='scamper_model', K_HIST='scamper_history';
+const $ = (s)=>document.querySelector(s);
+
+const PROMPT = (idea)=>`إنت مستشار منتجات محترف، بتفكر بطريقة SCAMPER.
+
+فكرة المستخدم:
+"""${idea}"""
+
+المطلوب: حلّل الفكرة دي بـ SCAMPER، وكل حرف لازم يطلع منه 2-3 أفكار محددة جداً للفكرة دي بالذات.
+
+- S استبدال (Substitute): إيه اللي ممكن نستبدله؟ (مكوّن، خامة، خطوة، قناة، مصدر)
+- C دمج (Combine): ندمجها مع إيه عشان تبقى أقوى؟
+- A تعديل (Adapt): نعدّل إيه عشان تناسب شريحة أكبر أو تتحسن؟
+- M تكبير/تصغير (Modify): نزوّد إيه أو نقلل إيه؟
+- P استخدام آخر (Put to another use): مين تاني ممكن يستخدمها أو في إيه تاني؟
+- E حذف (Eliminate): نحذف إيه من غير ما نخسر القيمة الأساسية؟
+- R عكس/إعادة ترتيب (Reverse): نعكس الخطوات أو نغيّر الترتيب؟
+
+قواعد صارمة:
+1. ممنوع كلام عام زي "حسّن تجربة المستخدم". كل فكرة لازم تكون قابلة للتنفيذ بكرة.
+2. كل فكرة معاها: إزاي تتنفذ في خطوة واحدة، والمجهود (صغير/متوسط/كبير)، والمخاطرة في سطر.
+3. لو الفكرة ناقصة معلومة جوهرية، اكتب سؤال واحد بس في clarifying_question، ولسه كمّل التحليل بافتراضات معقولة.
+4. اكتب بالعربي المصري البسيط.
+
+رجّع JSON بالشكل ده بالظبط ومفيش أي حاجة تانية:
+{
+  "clarifying_question": "سؤال واحد أو نص فاضي",
+  "sections": [
+    {
+      "letter": "S",
+      "name": "استبدال",
+      "ideas": [
+        {"title": "عنوان قصير", "how": "خطوة تنفيذ واحدة", "effort": "صغير", "risk": "المخاطرة"}
+      ]
+    }
+  ]
+}
+لازم ترجّع الـ 7 حروف كلهم بنفس الترتيب S,C,A,M,P,E,R.`;
+
+function getKey(){ return localStorage.getItem(K_KEY) || ''; }
+function getModel(){ return localStorage.getItem(K_MODEL) || 'gemini-3.8-flash'; }
+
+function setStatus(msg, isErr){
+  const el=$('#status');
+  el.textContent = msg || '';
+  el.className = 'status' + (isErr ? ' err' : '');
+}
+
+async function callServer(idea){
+  const base=String(window.API_URL||'').replace(/\/$/,'');
+  if(!base) throw new Error('السيرفر مش مضبوط.');
+  const res=await fetch(base,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({idea:idea})
+  });
+  const j=await res.json().catch(()=>null);
+  if(res.status===429){
+    const lim=(j&&j.limit)?(' ('+j.limit+' طلب)'):'';
+    throw new Error('وصلت للحد اليومي'+lim+'. جرّب تاني بكرة.');
+  }
+  if(!res.ok){
+    const msg=(j&&(j.message||j.error))||('HTTP '+res.status);
+    throw new Error(msg);
+  }
+  if(!j||!j.data) throw new Error('رد غير متوقع من السيرفر.');
+  return j.data;
+}
+
+async function callGemini(idea){
+  const key=getKey();
+  const model=getModel();
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+  const res=await fetch(url,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      contents:[{role:'user',parts:[{text:PROMPT(idea)}]}],
+      generationConfig:{temperature:0.9,responseMimeType:'application/json'}
+    })
+  });
+  const data=await res.json().catch(()=>null);
+  if(!res.ok){
+    const msg=(data&&data.error&&data.error.message)||('HTTP '+res.status);
+    throw new Error(msg);
+  }
+  const parts=(data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts)||[];
+  const text=parts.map(p=>p.text||'').join('');
+  if(!text) throw new Error('الموديل رجّع رد فاضي. جرّب تاني.');
+  const clean=text.trim().replace(/^```json/i,'').replace(/^```/,'').replace(/```$/,'').trim();
+  return JSON.parse(clean);
+}
+
+const EFFORT_CLASS={'صغير':'t-small','متوسط':'t-mid','كبير':'t-big'};
+
+function render(data){
+  const results=$('#results');
+  results.innerHTML='';
+  const clarify=$('#clarify');
+  clarify.innerHTML='';
+  if(data.clarifying_question && data.clarifying_question.trim()){
+    const d=document.createElement('div');
+    d.className='q';
+    d.textContent='قبل ما تبدأ: '+data.clarifying_question.trim();
+    clarify.appendChild(d);
+  }
+  (data.sections||[]).forEach(sec=>{
+    const card=document.createElement('div');
+    card.className='card';
+    const h=document.createElement('h3');
+    const b=document.createElement('span');
+    b.className='badge'; b.textContent=sec.letter||'';
+    h.appendChild(b);
+    h.appendChild(document.createTextNode(sec.name||''));
+    card.appendChild(h);
+    (sec.ideas||[]).forEach(it=>{
+      const div=document.createElement('div');
+      div.className='idea';
+      const t=document.createElement('b'); t.textContent=it.title||'';
+      div.appendChild(t);
+      if(it.how){ const p=document.createElement('div'); p.className='meta'; p.textContent=it.how; div.appendChild(p); }
+      const m=document.createElement('div'); m.className='meta';
+      if(it.effort){
+        const tag=document.createElement('span');
+        tag.className='tag '+(EFFORT_CLASS[it.effort]||'');
+        tag.textContent='مجهود: '+it.effort;
+        m.appendChild(tag);
+      }
+      if(it.risk){ m.appendChild(document.createTextNode('مخاطرة: '+it.risk)); }
+      div.appendChild(m);
+      card.appendChild(div);
+    });
+    results.appendChild(card);
+  });
+  $('#exportBtn').hidden=false;
+}
+
+function toText(idea,data){
+  let out='فكرة: '+idea+'\n\n';
+  (data.sections||[]).forEach(s=>{
+    out+=(s.letter||'')+' — '+(s.name||'')+'\n';
+    (s.ideas||[]).forEach(i=>{
+      out+='• '+(i.title||'')+'\n  '+(i.how||'')+' (مجهود: '+(i.effort||'-')+') — مخاطرة: '+(i.risk||'-')+'\n';
+    });
+    out+='\n';
+  });
+  return out;
+}
+
+let current=null;
+
+async function run(){
+  const idea=$('#idea').value.trim();
+  if(idea.length<10){ setStatus('اكتب فكرة أوضح شوية الأول.', true); return; }
+  const useServer=!!String(window.API_URL||'').trim();
+  if(!useServer && !getKey()){ setStatus('حط مفتاح الـ API من الإعدادات الأول.', true); openSettings(); return; }
+  $('#go').disabled=true;
+  setStatus('بفكر…');
+  try{
+    const data=useServer ? await callServer(idea) : await callGemini(idea);
+    current={idea,data};
+    render(data);
+    setStatus('');
+    saveHistory(idea,data);
+  }catch(e){
+    const m=e && e.message ? e.message : 'خطأ غير معروف';
+    if(m==='Failed to fetch' || m==='Load failed'){
+      setStatus('مش قادر أوصل للسيرفر. اتأكد من الإنترنت، وإن المتصفح بيسمح بالاتصال (جرّب Chrome أو افتح الملف عن طريق سيرفر محلي).', true);
+    }else{
+      setStatus('حصلت مشكلة: '+m, true);
+    }
+  }finally{
+    $('#go').disabled=false;
+  }
+}
+
+function saveHistory(idea,data){
+  let h=[];
+  try{ h=JSON.parse(localStorage.getItem(K_HIST)||'[]'); }catch(_){}
+  h.unshift({id:Date.now(),ts:new Date().toISOString(),idea,data});
+  h=h.slice(0,20);
+  localStorage.setItem(K_HIST,JSON.stringify(h));
+  renderHistory();
+}
+
+function renderHistory(){
+  let h=[];
+  try{ h=JSON.parse(localStorage.getItem(K_HIST)||'[]'); }catch(_){}
+  const wrap=$('#histWrap'), box=$('#hist');
+  if(!h.length){ wrap.hidden=true; return; }
+  wrap.hidden=false;
+  box.innerHTML='';
+  h.forEach(item=>{
+    const d=document.createElement('div');
+    d.className='histItem';
+    const s=document.createElement('div');
+    s.textContent=item.idea.slice(0,70)+(item.idea.length>70?'…':'');
+    const t=document.createElement('small');
+    t.textContent=new Date(item.ts).toLocaleDateString('ar-EG');
+    d.appendChild(s); d.appendChild(t);
+    d.onclick=()=>{ $('#idea').value=item.idea; current=item; render(item.data); setStatus(''); window.scrollTo({top:0,behavior:'smooth'}); };
+    box.appendChild(d);
+  });
+}
+
+function openSettings(){
+  $('#key').value=getKey();
+  $('#model').value=getModel();
+  $('#settings').showModal();
+}
+
+$('#go').onclick=run;
+$('#settingsBtn').onclick=openSettings;
+$('#closeSettings').onclick=()=>$('#settings').close();
+$('#saveSettings').onclick=()=>{
+  localStorage.setItem(K_KEY,$('#key').value.trim());
+  localStorage.setItem(K_MODEL,$('#model').value);
+  $('#settings').close();
+  setStatus('تم الحفظ.');
+};
+$('#exportBtn').onclick=async()=>{
+  if(!current) return;
+  try{
+    await navigator.clipboard.writeText(toText(current.idea,current.data));
+    setStatus('اتنسخت.');
+  }catch(_){ setStatus('مش قادر أنسخ تلقائي، علم على النص وانسخه يدوي.', true); }
+};
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  $('#installBtn').hidden=false;
+});
+$('#installBtn').onclick=async()=>{
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  $('#installBtn').hidden=true;
+};
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+$('#idea').addEventListener('keydown',(e)=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter') run();
+});
+renderHistory();
+if(!getKey() && !String(window.API_URL||'').trim()) setStatus('ابدأ بالإعدادات وحط مفتاح الـ API.');
+</script>
+</body>
+</html>
